@@ -1,25 +1,42 @@
 {
   "expo": {
-    "name": "MathSnap",
-    "slug": "MathSnap",
+    "name": "MathVoice",
+    "slug": "MathVoice",
+    "scheme": "mathvoice",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mathvoice.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "MathVoice needs camera access to photograph math problems.",
+        "NSMicrophoneUsageDescription": "MathVoice needs microphone access to hear your spoken solution steps.",
+        "NSSpeechRecognitionUsageDescription": "MathVoice uses speech recognition to convert your spoken steps to text."
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "MathVoice needs camera access to photograph math problems."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "MathVoice needs microphone access to hear your spoken solution steps."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
